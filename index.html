@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Futur Simple – CM2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1a1a2e;
+    --mid: #16213e;
+    --accent: #00d4ff;
+    --accent2: #ff6b6b;
+    --gold: #ffd700;
+    --text: #e0e0e0;
+    --card: rgba(255,255,255,0.05);
+    --correct: #00e676;
+    --wrong: #ff5252;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(0,212,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,107,107,0.08) 0%, transparent 50%);
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 2rem 1.5rem;
+    border-bottom: 1px solid rgba(0,212,255,0.2);
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .logo-wrapper {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,212,255,0.3), 0 8px 32px rgba(0,0,0,0.5);
+    margin-bottom: 1.2rem;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px rgba(0,212,255,0.3), 0 8px 32px rgba(0,0,0,0.5); }
+    to { box-shadow: 0 0 50px rgba(0,212,255,0.6), 0 8px 32px rgba(0,0,0,0.5); }
+  }
+
+  .logo-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    text-align: center;
+    letter-spacing: -0.5px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .author {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  .intro-box {
+    background: var(--card);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .intro-box strong { color: var(--accent); }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+
+  .score-bar span { color: var(--gold); font-size: 1.1rem; }
+
+  .q-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    transition: border-color 0.3s;
+    animation: fadeIn 0.4s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card:hover { border-color: rgba(0,212,255,0.25); }
+
+  .q-num {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin-bottom: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .q-text em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+  /* QCM options */
+  .options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .opt-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.5rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: rgba(0,212,255,0.15);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .opt-btn.correct { background: rgba(0,230,118,0.2); border-color: var(--correct); color: var(--correct); }
+  .opt-btn.wrong { background: rgba(255,82,82,0.2); border-color: var(--wrong); color: var(--wrong); }
+  .opt-btn:disabled { cursor: default; }
+
+  /* Input style */
+  .q-input {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    width: 220px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .q-input:focus { border-color: var(--accent); }
+  .q-input.correct { border-color: var(--correct); background: rgba(0,230,118,0.1); }
+  .q-input.wrong { border-color: var(--wrong); background: rgba(255,82,82,0.1); }
+
+  .check-btn {
+    margin-left: 0.7rem;
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .check-btn:hover:not(:disabled) { opacity: 0.85; }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .feedback {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 1.2em;
+  }
+
+  .feedback.ok { color: var(--correct); }
+  .feedback.ko { color: var(--wrong); }
+
+  .submit-section {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent), #0099bb);
+    color: var(--dark);
+    border: none;
+    border-radius: 14px;
+    padding: 1rem 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.5); }
+
+  .result-box {
+    display: none;
+    text-align: center;
+    background: rgba(0,212,255,0.07);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+
+  .result-box.show { display: block; animation: fadeIn 0.5s ease; }
+  .result-box h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .result-box p { font-size: 1.1rem; color: rgba(255,255,255,0.75); }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrapper">
+    <img id="logo" src="" alt="Logo SID">
+  </div>
+  <h1>Le <span>Futur Simple</span></h1>
+  <div class="subtitle">Exercice de grammaire &bull; CM2</div>
+  <div class="author">✏️ Un exercice de Sid KHALIFA</div>
+</header>
+
+<main>
+  <div class="intro-box">
+    <strong>Rappel :</strong> Le futur simple exprime une action qui se passera dans l'avenir. On ajoute les terminaisons <strong>-ai, -as, -a, -ons, -ez, -ont</strong> à l'infinitif (pour les verbes réguliers). Attention aux verbes irréguliers : <em>aller → ir-</em>, <em>avoir → aur-</em>, <em>être → ser-</em>, <em>faire → fer-</em>, <em>pouvoir → pourr-</em>, etc.
+  </div>
+
+  <div class="score-bar">
+    <span>📊 Score en cours…</span>
+    <span id="live-score">0 / 20</span>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="submit-section">
+    <button class="submit-btn" onclick="showResult()">Voir mon résultat final 🎯</button>
+    <div class="result-box" id="result-box">
+      <h2 id="result-title"></h2>
+      <p id="result-msg"></p>
+    </div>
+  </div>
+</main>
+
+<footer>Exercice réalisé par Sid KHALIFA – Cours de Langue &bull; Futur Simple CM2</footer>
+
+<script>
+// Encode logo inline
+document.getElementById('logo').src = "data:image/jpeg;base64,LOGO_PLACEHOLDER";
+
+const questions = [
+  // QCM
+  { type: 'qcm', text: "Demain, nous <em>(aller)</em> au cinéma.", options: ["allons", "irons", "allèrons", "aillerons"], answer: "irons" },
+  { type: 'qcm', text: "L'année prochaine, tu <em>(avoir)</em> dix ans.", options: ["auras", "as", "avais", "aurais"], answer: "auras" },
+  { type: 'qcm', text: "Dans dix ans, il <em>(être)</em> médecin.", options: ["est", "sera", "serait", "soit"], answer: "sera" },
+  { type: 'qcm', text: "Vous <em>(faire)</em> un gâteau ce soir.", options: ["ferez", "fassiez", "feriez", "faites"], answer: "ferez" },
+  { type: 'qcm', text: "Elles <em>(pouvoir)</em> venir à la fête samedi.", options: ["peuvent", "pourront", "pourraient", "puissent"], answer: "pourront" },
+  { type: 'qcm', text: "Je <em>(finir)</em> mes devoirs avant le dîner.", options: ["finis", "finirai", "finirais", "finissais"], answer: "finirai" },
+  { type: 'qcm', text: "Il <em>(venir)</em> me voir la semaine prochaine.", options: ["vient", "viendra", "venait", "vienne"], answer: "viendra" },
+  { type: 'qcm', text: "Nous <em>(prendre)</em> le train pour Paris.", options: ["prendrons", "prendions", "prendrions", "prenons"], answer: "prendrons" },
+
+  // Compléter
+  { type: 'input', text: "Tu <em>(chanter)</em> une chanson à la fête. Conjugue au futur simple :", answer: "chanteras", hint: "chanter → tu …" },
+  { type: 'input', text: "Elle <em>(jouer)</em> au foot avec ses amis. Conjugue au futur simple :", answer: "jouera", hint: "jouer → elle …" },
+  { type: 'input', text: "Ils <em>(manger)</em> une pizza ce soir. Conjugue au futur simple :", answer: "mangeront", hint: "manger → ils …" },
+  { type: 'input', text: "Je <em>(savoir)</em> ma leçon demain. Conjugue au futur simple :", answer: "saurai", hint: "savoir → je …" },
+  { type: 'input', text: "Vous <em>(voir)</em> ce film bientôt. Conjugue au futur simple :", answer: "verrez", hint: "voir → vous …" },
+  { type: 'input', text: "Nous <em>(vouloir)</em> partir en voyage. Conjugue au futur simple :", answer: "voudrons", hint: "vouloir → nous …" },
+
+  // QCM de repérage / transformation
+  { type: 'qcm', text: "Quelle phrase est au futur simple ?", options: ["Je mange une pomme.", "Je mangeais une pomme.", "Je mangerai une pomme.", "Je mangerais une pomme."], answer: "Je mangerai une pomme." },
+  { type: 'qcm', text: "Laquelle de ces formes correspond à « courir » au futur, 3ᵉ personne du singulier ?", options: ["courira", "courra", "courrira", "coure"], answer: "courra" },
+  { type: 'qcm', text: "« Vous danser__ » au futur simple. Quelle terminaison choisir ?", options: ["-ez", "-iez", "-erez", "-rez"], answer: "-ez" },
+  { type: 'qcm', text: "Quel est l'infinitif du verbe dans « ils boiront » ?", options: ["boirer", "boire", "boirir", "buvoir"], answer: "boire" },
+
+  // Phrase à corriger
+  { type: 'qcm', text: "Trouve la phrase correcte au futur simple :", options: ["Ma sœur arrivent demain.", "Ma sœur arriveras demain.", "Ma sœur arrivera demain.", "Ma sœur arrivaient demain."], answer: "Ma sœur arrivera demain." },
+  { type: 'qcm', text: "Quelle terminaison de futur simple correspond à « je » ?", options: ["-as", "-ons", "-ai", "-ez"], answer: "-ai" },
+];
+
+let answered = 0;
+let correct = 0;
+const userAnswers = new Array(questions.length).fill(null);
+
+function updateScore() {
+  document.getElementById('live-score').textContent = `${correct} / ${answered}`;
+}
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+
+    let inner = `<div class="q-num">Question ${i+1}</div>`;
+    inner += `<div class="q-text">${q.text}</div>`;
+
+    if (q.type === 'qcm') {
+      inner += `<div class="options">`;
+      q.options.forEach(opt => {
+        inner += `<button class="opt-btn" onclick="checkQCM(${i}, this, '${opt.replace(/'/g,"\\'")}', '${q.answer.replace(/'/g,"\\'")}')"> ${opt}</button>`;
+      });
+      inner += `</div>`;
+    } else {
+      inner += `<div>
+        <input class="q-input" type="text" id="inp-${i}" placeholder="${q.hint}" />
+        <button class="check-btn" id="btn-${i}" onclick="checkInput(${i}, '${q.answer}')">Vérifier</button>
+      </div>`;
+    }
+    inner += `<div class="feedback" id="fb-${i}"></div>`;
+    card.innerHTML = inner;
+    container.appendChild(card);
+  });
+}
+
+function checkQCM(idx, btn, chosen, answer) {
+  if (userAnswers[idx] !== null) return;
+  const card = btn.closest('.q-card');
+  const allBtns = card.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim() === answer) b.classList.add('correct');
+  });
+  const fb = document.getElementById('fb-' + idx);
+  if (chosen === answer) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Bravo, bonne réponse !';
+    fb.className = 'feedback ok';
+    correct++;
+    userAnswers[idx] = true;
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = `❌ Dommage ! La bonne réponse était : ${answer}`;
+    fb.className = 'feedback ko';
+    userAnswers[idx] = false;
+  }
+  answered++;
+  updateScore();
+}
+
+function checkInput(idx, answer) {
+  const inp = document.getElementById('inp-' + idx);
+  const btn = document.getElementById('btn-' + idx);
+  const fb = document.getElementById('fb-' + idx);
+  const val = inp.value.trim().toLowerCase();
+  btn.disabled = true; inp.disabled = true;
+  if (val === answer.toLowerCase()) {
+    inp.classList.add('correct');
+    fb.textContent = '✅ Bravo, bonne réponse !';
+    fb.className = 'feedback ok';
+    correct++;
+    userAnswers[idx] = true;
+  } else {
+    inp.classList.add('wrong');
+    fb.textContent = `❌ Dommage ! La réponse était : ${answer}`;
+    fb.className = 'feedback ko';
+    userAnswers[idx] = false;
+  }
+  answered++;
+  updateScore();
+}
+
+function showResult() {
+  const box = document.getElementById('result-box');
+  const title = document.getElementById('result-title');
+  const msg = document.getElementById('result-msg');
+  // Force all answered
+  const total = questions.length;
+  const score = correct;
+  title.textContent = `${score} / ${total}`;
+  if (score >= 18) { msg.textContent = "🌟 Excellent ! Tu maîtrises parfaitement le futur simple !"; }
+  else if (score >= 14) { msg.textContent = "👍 Très bien ! Encore un petit effort et ce sera parfait !"; }
+  else if (score >= 10) { msg.textContent = "😊 Pas mal ! Relis ta leçon sur les verbes irréguliers."; }
+  else { msg.textContent = "📚 Continue à t'entraîner, tu vas progresser !"; }
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+buildQuiz();
+updateScore();
+</script>
+
+<script>
+// Inject base64 logo
+(function() {
+  const b64 = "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";
+  document.getElementById('logo').src = "data:image/jpeg;base64," + b64;
+})();
+</script>
+</body>
+</html>
